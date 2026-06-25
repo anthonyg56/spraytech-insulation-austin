@@ -179,7 +179,7 @@ export function LeadCaptureForm({
           <div className="space-y-2">
             <Label htmlFor="service">Service Needed</Label>
             <Select
-              onValueChange={(value) => setValue('service', value)}
+              onValueChange={(value) => setValue('service', value ?? undefined)}
               defaultValue={defaultService}
             >
               <SelectTrigger>

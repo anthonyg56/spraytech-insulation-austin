@@ -28,7 +28,10 @@ export const leadFormSchema = z.object({
     .default('normal'),
 });
 
-export type LeadFormData = z.infer<typeof leadFormSchema>;
+// Use z.input for form data (allows optional fields before defaults are applied)
+export type LeadFormData = z.input<typeof leadFormSchema>;
+// Use z.infer for validated/output data (after defaults are applied)
+export type LeadFormOutput = z.infer<typeof leadFormSchema>;
 
 // Extended schema for server-side with additional fields
 export const createLeadSchema = leadFormSchema.extend({
