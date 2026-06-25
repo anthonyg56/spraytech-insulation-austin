@@ -22,11 +22,9 @@ export const leadFormSchema = z.object({
     .optional(),
   preferredContact: z
     .enum(['phone', 'email', 'text'])
-    .optional()
     .default('phone'),
   urgency: z
     .enum(['normal', 'urgent', 'emergency'])
-    .optional()
     .default('normal'),
 });
 
